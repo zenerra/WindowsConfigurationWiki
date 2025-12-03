@@ -1,9 +1,6 @@
 
 # WindowsConfigurationWiki
 
-**Mappa neve:** Saját név mappája (pl. `MINTA_ZH`)
-**Parancsok mentése:** `oprendszerek_vizsga_cmd.txt`
-**Képernyőképek:** `oprendszerek_vizsga_kepek.docx`
 
 -----
 
