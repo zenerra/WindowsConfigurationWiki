@@ -1,4 +1,3 @@
-Íme az átdolgozott leírás a kéréseidnek megfelelően: kivettem a 3-as és 11-es feladatokat, eltávolítottam a sorszámozást, és a 4634-es eseménynapló feladatot a grafikus felületre (GUI) írtam át.
 
 # WindowsConfigurationWiki
 
