@@ -2,27 +2,28 @@
 # 📂 Windows Configuration Wiki
 
 
+
 -----
 
 ## ⚙️ Alapbeállítások
 
 ### 1\. Automatikus frissítés kikapcsolása
 
-  * [cite_start]**Módszer 1 (Services):** `Win + R` → `services.msc` → Keresd meg: **Windows Update** → Állapot: **Leállítás**, Típus: **Letiltva**[cite: 19].
-  * [cite_start]**Módszer 2 (Group Policy):** `gpedit.msc` → Számítógép konfig → Felügyeleti sablonok → Windows összetevők → Windows Update → *Automatikus frissítések konfigurálása* → **Letiltva**[cite: 19].
+  * **Módszer 1 (Services):** `Win + R` → `services.msc` → Keresd meg: **Windows Update** → Állapot: **Leállítás**, Típus: **Letiltva**.
+  * **Módszer 2 (Group Policy):** `gpedit.msc` → Számítógép konfig → Felügyeleti sablonok → Windows összetevők → Windows Update → *Automatikus frissítések konfigurálása* → **Letiltva**.
 
 ### 2\. Vegyes beállítások (GUI)
 
-  * [cite_start]**Guest Additions:** VirtualBox menü → Eszközök → Integrációs szolgáltatások... → Fájlkezelőben telepítés → Újraindítás[cite: 20].
-  * [cite_start]**Jelszó módosítás:** `Ctrl+Alt+Del` → Jelszó módosítása → Új jelszó: `87654321`[cite: 22].
-  * [cite_start]**Visszaállítási pont:** `Win+R` → `sysdm.cpl` → **Rendszervédelem** fül → Konfigurálás (Bekapcsolás) → Létrehozás (Név: `Start`)[cite: 23].
+  * **Guest Additions:** VirtualBox menü → Eszközök → Integrációs szolgáltatások... → Fájlkezelőben telepítés → Újraindítás.
+  * **Jelszó módosítás:** `Ctrl+Alt+Del` → Jelszó módosítása → Új jelszó: `87654321`.
+  * **Visszaállítási pont:** `Win+R` → `sysdm.cpl` → **Rendszervédelem** fül → Konfigurálás (Bekapcsolás) → Létrehozás (Név: `Start`).
   * **Környezeti változó:** `sysdm.cpl` → **Speciális** fül → Környezeti változók → *Rendszerváltozók* (alsó ablak) → Új...
-      * [cite_start]**Név:** `ma` [cite: 24]
-      * [cite_start]**Érték:** `A mai dátum: 2023. 05.06` [cite: 25]
+      * **Név:** `ma`
+      * **Érték:** `A mai dátum: 2023. 05.06`
 
 ### 3\. Aliasok (Perzisztens)
 
-[cite_start]**A fájl létrehozása:** Hozd létre a `C:\scripts\alias.doskey` fájlt[cite: 26].
+**A fájl létrehozása:** Hozd létre a `C:\scripts\alias.doskey` fájlt.
 **Tartalma:**
 
 ```text
@@ -54,15 +55,11 @@ net localgroup "Távoli asztal felhasználói" Kepler /add
 REM (Angol Windows esetén a csoport neve: "Remote Desktop Users")
 ```
 
-[cite_start][cite: 43]
-
 ### Dátum formátum beállítása (Registry)
 
 ```cmd
 reg add "HKCU\Control Panel\International" /v sShortDate /t REG_SZ /d "yyyy.MM.dd." /f
 ```
-
-[cite_start][cite: 44]
 
 ### Nyomtatási várólista lekérdezése
 
@@ -71,11 +68,9 @@ cd %USERPROFILE%\Desktop\MINTA_ZH
 sc query Spooler > print.txt
 ```
 
-[cite_start][cite: 45]
-
 ### Eseménynapló (4634) mentése (GUI módszer)
 
-  * [cite_start]**Jelentés:** Kijelentkezés[cite: 46].
+  * **Jelentés:** Kijelentkezés.
   * **Mentés lépései:**
     1.  Start menü → gépeld be: `Eseménynapló` (vagy `eventvwr`).
     2.  Bal oldalon: **Windows-naplók** → **Biztonság**.
@@ -134,11 +129,9 @@ goto KILEP
 :KILEP
 ```
 
-[cite_start][cite: 47, 48, 49]
-
 ### 2\. Ütemezés bekapcsolása (`sch_enable.cmd`)
 
-[cite_start]*Futtasd rendszergazdaként\!* [cite: 47]
+*Futtasd rendszergazdaként\!*
 
 ```cmd
 schtasks /create /tn "PaintFeladat" /tr "%USERPROFILE%\Desktop\MINTA_ZH\paint_run.cmd" /sc minute /mo 1
@@ -150,8 +143,6 @@ schtasks /create /tn "PaintFeladat" /tr "%USERPROFILE%\Desktop\MINTA_ZH\paint_ru
 schtasks /change /tn "PaintFeladat" /disable
 ```
 
-[cite_start][cite: 50]
-
 -----
 
 ## 🌐 Hálózat (MAC cím)
@@ -161,5 +152,3 @@ schtasks /change /tn "PaintFeladat" /disable
 ```cmd
 getmac /v /fo list > "%USERPROFILE%\Desktop\MINTA_ZH\mac.txt"
 ```
-
-[cite_start][cite: 51]
